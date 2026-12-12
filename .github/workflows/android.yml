@@ -1,4 +1,3 @@
-
 name: Build AP-ELECTRONIC TECH CENTER APK
 
 on:
@@ -31,7 +30,7 @@ jobs:
           cache-provider: basic
 
       - name: Compile Android application
-        run: gradle assembleDebug
+        run: gradle assembleDebug --stacktrace --info
 
       - name: Publish APK
         uses: actions/upload-artifact@v4
