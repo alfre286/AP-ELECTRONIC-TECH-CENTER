@@ -69,7 +69,24 @@ public class MainActivity extends Activity {
         subtitle.setTextSize(11);
         panel.addView(subtitle);
 
-        addButton("CATÁLOGO TÉCNICO", v -> showCatalog());
+        addButton("CATÁLOGO TÉCNICO", v -> 
+private void showCatalog() {
+    panel.removeAllViews();
+    addTitle("FABRICANTES");
+
+    Set<String> brands = new LinkedHashSet<>();
+
+    for (String[] item : equipment) {
+        brands.add(item[0]);
+    }
+
+    for (String brand : brands) {
+        addButton("▸ " + brand, v -> showBrandModels(brand));
+    }
+
+    addButton("VOLVER AL INICIO", v -> createScreen());
+}
+;
         addButton("BUSCAR EQUIPOS", v -> searchCatalog());
         addButton("REGISTRAR REPARACIÓN", v -> addRepair());
         addButton("HISTORIAL DE REPARACIONES", v -> showRepairs());
