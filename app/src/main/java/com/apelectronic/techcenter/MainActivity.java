@@ -137,6 +137,66 @@ private void showCatalog() {
         addButton("VOLVER AL INICIO", v -> createScreen());
     }
 
+private void showBrandModels(String brand) {
+    panel.removeAllViews();
+    addTitle(brand.toUpperCase());
+
+    for (String[] item : equipment) {
+        if (item[0].equals(brand)) {
+            String model = item[1];
+
+            addButton("▸ " + model,
+                    v -> showEquipmentDetail(brand, model));
+        }
+    }
+
+    addButton("VOLVER A FABRICANTES", v -> showCatalog());
+}
+
+private void showEquipmentDetail(String brand, String model) {
+    panel.removeAllViews();
+
+    addTitle(brand + " — " + model);
+
+    addText("FICHA TÉCNICA DEL EQUIPO");
+
+    addButton("ESQUEMAS ELECTRÓNICOS", v ->
+            showDocumentSection(brand, model, "Esquemas electrónicos"));
+
+    addButton("MANUALES TÉCNICOS", v ->
+            showDocumentSection(brand, model, "Manuales técnicos"));
+
+    addButton("COMPONENTES Y DATASHEETS", v ->
+            showDocumentSection(brand, model, "Componentes y datasheets"));
+
+    addButton("PROCEDIMIENTOS DE REPARACIÓN", v ->
+            showDocumentSection(brand, model, "Procedimientos de reparación"));
+
+    addButton("AVERÍAS Y DIAGNÓSTICOS", v ->
+            showDocumentSection(brand, model, "Averías y diagnósticos"));
+
+    addButton("VOLVER A MODELOS",
+            v -> showBrandModels(brand));
+}
+
+private void showDocumentSection(String brand,
+                                 String model,
+                                 String section) {
+    panel.removeAllViews();
+
+    addTitle(section.toUpperCase());
+
+    addText("FABRICANTE: " + brand);
+    addText("MODELO: " + model);
+
+    addText("Todavía no hay documentos registrados " +
+            "en esta sección.");
+
+    addButton("VOLVER A LA FICHA",
+            v -> showEquipmentDetail(brand, model));
+}
+
+
     private void searchCatalog() {
         panel.removeAllViews();
         addTitle("BUSCADOR TÉCNICO");
