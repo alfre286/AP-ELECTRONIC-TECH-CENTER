@@ -45,31 +45,62 @@ public class MainActivity extends Activity {
         createScreen();
     }
 
-    private void createScreen() {
-        ScrollView scroll = new ScrollView(this);
-        panel = new LinearLayout(this);
-        panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(28, 28, 28, 28);
-        panel.setBackgroundColor(0xFF101923);
-        scroll.addView(panel);
-        setContentView(scroll);
+    
+private void createScreen() {
+    ScrollView scroll = new ScrollView(this);
+    panel = new LinearLayout(this);
+    panel.setOrientation(LinearLayout.VERTICAL);
+    panel.setPadding(28, 28, 28, 28);
+    panel.setBackgroundColor(0xFF101923);
+    scroll.addView(panel);
+    setContentView(scroll);
 
-        TextView logo = new TextView(this);
-        logo.setText("AP-ELECTRONIC\nTECH CENTER");
-        logo.setTextSize(27);
-        logo.setTextColor(0xFF38A9F5);
-        logo.setGravity(Gravity.CENTER);
-        logo.setPadding(8, 20, 8, 8);
-        panel.addView(logo);
+    TextView logo = new TextView(this);
+    logo.setText("AP-ELECTRONIC\nTECH CENTER");
+    logo.setTextSize(27);
+    logo.setTextColor(0xFF38A9F5);
+    logo.setGravity(Gravity.CENTER);
+    logo.setPadding(8, 20, 8, 8);
+    panel.addView(logo);
 
-        TextView subtitle = new TextView(this);
-        subtitle.setText("CENTRO PROFESIONAL DE DOCUMENTACIÓN Y REPARACIÓN");
-        subtitle.setTextColor(0xFFCFD8E3);
-        subtitle.setGravity(Gravity.CENTER);
-        subtitle.setTextSize(11);
-        panel.addView(subtitle);
+    TextView subtitle = new TextView(this);
+    subtitle.setText("CENTRO PROFESIONAL DE DOCUMENTACIÓN Y REPARACIÓN");
+    subtitle.setTextColor(0xFFCFD8E3);
+    subtitle.setGravity(Gravity.CENTER);
+    subtitle.setTextSize(11);
+    panel.addView(subtitle);
 
-        addButton("CATÁLOGO TÉCNICO", v -> 
+    addButton("CATÁLOGO TÉCNICO", v -> showCatalog());
+    addButton("BUSCAR EQUIPOS", v -> searchCatalog());
+    addButton("REGISTRAR REPARACIÓN", v -> addRepair());
+    addButton("HISTORIAL DE REPARACIONES", v -> showRepairs());
+    addButton("SELECCIONAR BIBLIOTECA", v -> chooseLibrary());
+    addButton("INFORMACIÓN DE LA APLICACIÓN", v -> about());
+
+    TextView status = new TextView(this);
+    status.setText("\nBase de datos local: ACTIVADA\n" +
+            "Biblioteca: " +
+            (libraryUri.isEmpty() ? "Pendiente de seleccionar" : "Configurada") +
+            "\nFuncionamiento sin conexión.");
+    status.setTextColor(0xFF80D5A0);
+    status.setTextSize(13);
+    status.setPadding(8, 20, 8, 20);
+    panel.addView(status);
+}
+
+private void addButton(String text,
+                       android.view.View.OnClickListener action) {
+    Button b = new Button(this);
+    b.setText(text);
+    b.setTextColor(0xFFFFFFFF);
+    b.setBackgroundTintList(
+            android.content.res.ColorStateList.valueOf(0xFF176CA5));
+    LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
+    p.setMargins(0, 12, 0, 4);
+    panel.addView(b, p);
+    b.setOnClickListener(action);
+}
+
 private void showCatalog() {
     panel.removeAllViews();
     addTitle("FABRICANTES");
@@ -86,56 +117,7 @@ private void showCatalog() {
 
     addButton("VOLVER AL INICIO", v -> createScreen());
 }
-;
-        addButton("BUSCAR EQUIPOS", v -> searchCatalog());
-        addButton("REGISTRAR REPARACIÓN", v -> addRepair());
-        addButton("HISTORIAL DE REPARACIONES", v -> showRepairs());
-        addButton("SELECCIONAR BIBLIOTECA", v -> chooseLibrary());
-        addButton("INFORMACIÓN DE LA APLICACIÓN", v -> about());
 
-        TextView status = new TextView(this);
-        status.setText("\nBase de datos local: ACTIVADA\n" +
-                "Biblioteca: " +
-                (libraryUri.isEmpty() ? "Pendiente de seleccionar" : "Configurada") +
-                "\nFuncionamiento sin conexión.");
-        status.setTextColor(0xFF80D5A0);
-        status.setTextSize(13);
-        status.setPadding(8, 20, 8, 20);
-        panel.addView(status);
-    }
-
-    private void addButton(String text,
-                           android.view.View.OnClickListener action) {
-        Button b = new Button(this);
-        b.setText(text);
-        b.setTextColor(0xFFFFFFFF);
-        b.setBackgroundTintList(
-                android.content.res.ColorStateList.valueOf(0xFF176CA5));
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
-                -1, -2);
-        p.setMargins(0, 12, 0, 4);
-        panel.addView(b, p);
-        b.setOnClickListener(action);
-    }
-
-    private void showCatalog() {
-        panel.removeAllViews();
-        addTitle("CATÁLOGO TÉCNICO");
-
-        for (String[] item : equipment) {
-            TextView t = new TextView(this);
-            t.setText("▸ " + item[0] + " — " + item[1]);
-            t.setTextColor(0xFFFFFFFF);
-            t.setTextSize(15);
-            t.setPadding(10, 13, 10, 13);
-            panel.addView(t);
-            View line = new View(this);
-            line.setBackgroundColor(0xFF34495E);
-            panel.addView(line, new LinearLayout.LayoutParams(-1, 1));
-        }
-
-        addButton("VOLVER AL INICIO", v -> createScreen());
-    }
 
 private void showBrandModels(String brand) {
     panel.removeAllViews();
